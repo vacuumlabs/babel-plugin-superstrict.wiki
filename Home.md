@@ -1,5 +1,5 @@
 
-## Using safeget directive
+## Using superstrict directive
 
 get inspired by how this works in:
 
