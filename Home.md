@@ -21,8 +21,10 @@ safeGetAttr (and safeGetItem, I'll just mention safeGetAttr in this paragraph fo
     safeGetAttr(obj, attr)
 
 implementation of this function should be:
-- 
-
+- check if attr is in obj
+- if not, check if obj has `@@safeGetAttr` implemented and use it if so
+- if not, check if obj has `@@get` implemented and use it if so
+- Houston, we have a problem (more on that later)
 
 ## Include vs inline mode
 
@@ -32,5 +34,7 @@ in include mode, add
  
 to the beginning of each file. In the inline mode, put the function to the beginning of each file.
 
+## Error handling
 
+When property is not found, don't throw an error. Reason: It slows adoption of the plugin. It's better to warn user using `console.error` which will produce scary red message, but won't crash the app. When in tests, mock `console`, such that you can test that `console.error` really gets called with appropriate messages.
 
